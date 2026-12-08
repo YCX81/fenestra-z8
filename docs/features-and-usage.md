@@ -87,7 +87,7 @@ Pure EL1 requires zero `.wlm` files and zero `STARTUP-Z8.0`. Every menu change a
 
 | Setup Menu Row 0 | `Z8 Extensions` Root | Safe Bypass (`No Card`) | Safe Bypass (`SAFE.FLAG`) |
 | :---: | :---: | :---: | :---: |
-| ![Setup Menu Row 0](images/v717r25-setup-menu-zh.png) | ![Z8 Extensions Root](images/v717r25-ext-root-zh.png) | ![Safe Bypass No Card](images/v717r25-safe-bypass-nocard-zh.png) | ![Safe Bypass SAFE.FLAG](images/v717r25-safe-bypass-flag-zh.png) |
+| ![Setup Menu Row 0](images/v717r25-setup-menu-en.png) | ![Z8 Extensions Root](images/v717r25-ext-root-en.png) | ![Safe Bypass No Card](images/v717r25-safe-bypass-nocard-en.png) | ![Safe Bypass SAFE.FLAG](images/v717r25-safe-bypass-flag-en.png) |
 
 ### A.3.1 Entry Point (Setup Menu Page `0x297`, Row 0)
 
@@ -134,7 +134,7 @@ Pure EL1 requires zero `.wlm` files and zero `STARTUP-Z8.0`. Every menu change a
 
 | `Live Photo` Subview | Live View `◎ LIVE` Ready | Playback `◎ LIVE` Badge | `REC` Native Playback Bridge |
 | :---: | :---: | :---: | :---: |
-| ![Live Photo Subview](images/v717r25-ext-livephoto-zh.png) | ![Live View Ready](images/v717r25-liveview-ready.png) | ![Playback LIVE Badge](images/v717r25-playback-live-badge.png) | ![Playback REC Bridge](images/v717r25-playback-rec-bridge.png) |
+| ![Live Photo Subview](images/v717r25-ext-livephoto-en.png) | ![Live View Ready](images/v717r25-liveview-ready.png) | ![Playback LIVE Badge](images/v717r25-playback-live-badge.png) | ![Playback REC Bridge](images/v717r25-playback-rec-bridge.png) |
 
 ### A.4.1 Row-by-Row Options (7 Rows, Persisted in `live-z8.0` / `live-z8.1`)
 
@@ -177,7 +177,7 @@ Example: `Stats: RDY TX 12 ENC 3480 PB 3` or `Stats: BSY TX 12 E1 ENC 3510 PB 3`
 
 | `Film Sim / HDF` Subview | HDF `Standard` | HDF `Black Mist` | HDF `White Mist` |
 | :---: | :---: | :---: | :---: |
-| ![FilmSim and HDF Subview](images/v717r25-ext-filmsim-zh.png) | ![HDF Standard](images/v717r30-hdf-standard.png) | ![HDF Black Mist](images/v717r30-hdf-blackmist.png) | ![HDF White Mist](images/v717r30-hdf-whitemist.png) |
+| ![FilmSim and HDF Subview](images/v717r25-ext-filmsim-en.png) | ![HDF Standard](images/v717r30-hdf-standard.png) | ![HDF Black Mist](images/v717r30-hdf-blackmist.png) | ![HDF White Mist](images/v717r30-hdf-whitemist.png) |
 
 > **Optical Pipeline Order**: `14-bit .NEF RAW` is always `0-diff` untouched. JPEG / Live View / Live Video run **`Stage 0: 3D LUT`** → **`Stage 1: 3-Style Optical HDF (linear-light multi-scale diffusion)`** → **`Stage 2: Dynamic Twisted-Torus Nikon Zf 18-Level Silver-Halide Film Grain`**.
 
@@ -202,7 +202,7 @@ Example: `Stats: RDY TX 12 ENC 3480 PB 3` or `Stats: BSY TX 12 E1 ENC 3510 PB 3`
 
 | Photo Menu Row 47: `Select LUT` (`Ready`) | Live View with 3D LUT Active |
 | :---: | :---: |
-| ![Photo Menu Select LUT](images/v717r25-photo-lut-selected-zh.png) | ![Live View LUT Active](images/v717r25-liveview-lut-active.png) |
+| ![Photo Menu Select LUT](images/v717r25-photo-lut-selected-en.png) | ![Live View LUT Active](images/v717r25-liveview-lut-active.png) |
 
 ### A.6.1 `Z8 Extensions → 3D LUT Grading` (8 Rows, Persisted in `FXLUT0/1.CFG`)
 
@@ -252,11 +252,11 @@ Unlocks Photo & Video Custom Picture Control slots up to `C-1..C-64` with real-t
 
 | Video Menu Row 45: `S&Q` | Native Page `0x551` Menu | `g2` Custom Controls (`Fn2`) | `g1` Video `i`-Menu Tile |
 | :---: | :---: | :---: | :---: |
-| ![Video Menu Row 45](images/v717r31-video-menu-row45-sq.png) | ![Page 0x551 S&Q Menu](images/v717r31-page551-sq-menu.png) | ![g2 Fn2 S&Q](images/v717r31-g2-fn2-bound-sq.png) | ![g1 Video i-Menu S&Q](images/v717r31-g1-imenu-bound-sq.png) |
+| ![Video Menu Row 45](images/v717r31-video-menu-row45-sq-en.png) | ![Page 0x551 S&Q Menu](images/v717r31-page551-sq-menu-en.png) | ![g2 Fn2 S&Q](images/v717r31-g2-fn2-bound-sq-en.png) | ![g1 Video i-Menu S&Q](images/v717r31-g1-imenu-bound-sq-en.png) |
 
-| Video LiveView `Fn2` Hold + Dial (`[S&Q]` Yellow Pill) | Video `i`-Menu Live Dial Switching (`Slow 30p`) |
+| Video LiveView `Fn2` Hold + Dial (`[S&Q]` Yellow Pill) | Video `i`-Menu Live Dial Switching (`Slow 25p`) |
 | :---: | :---: |
-| ![LiveView Fn2 Hold S&Q](images/v717r31-liveview-sq-hold-dial.png) | ![Video i-Menu S&Q Live](images/v717r31-video-imenu-sq-live.png) |
+| ![LiveView Fn2 Hold S&Q](images/v717r31-liveview-sq-hold-dial.png) | ![Video i-Menu S&Q Live](images/v717r31-video-imenu-sq-live-en.png) |
 
 Hardware-level **Dual-Pipeline Overcrank (Slow Motion) & Undercrank (Fast Motion)** engine for Movie mode (18 S&Q EL1 hooks, persisted in dual-slot `FENESTRA/SQ0.CFG` / `SQ1.CFG`):
 
@@ -286,7 +286,7 @@ Hardware-level **Dual-Pipeline Overcrank (Slow Motion) & Undercrank (Fast Motion
 
 | `Diagnostics & Reset` Subview (`C 4.16`) | Native Firmware Version `C 4.16` |
 | :---: | :---: |
-| ![Diagnostics Subview C 4.16](images/v717r31-ext-diag-c416.png) | ![Firmware Version C 4.16](images/v717r31-firmware-c416.png) |
+| ![Diagnostics Subview C 4.16](images/v717r31-ext-diag-c416-en.png) | ![Firmware Version C 4.16](images/v717r31-firmware-c416-en.png) |
 
 | Row | English / Format | 简体中文 | Exact Field Meaning & Action |
 | :-: | :--- | :--- | :--- |
@@ -342,7 +342,7 @@ Both `V71.7-r31` and `V71.7-r17` include all 4 relocated upstream [NikonFirmware
 
 | Clean 7-Row `Fenestra` Home | `Plugin Manager` (5 `.wlm` Plugins) | Abnormal Shutdown Guard |
 | :---: | :---: | :---: |
-| ![Fenestra Home](images/v717-fenestra-home-zh.png) | ![Plugin Manager 5 Plugins](images/v717-plugin-manager-5wlm-zh.png) | ![Abnormal Shutdown Guard](images/abnormal-shutdown.png) |
+| ![Fenestra Home](images/v717-fenestra-home-en.png) | ![Plugin Manager 5 Plugins](images/v717-plugin-manager-5wlm-en.png) | ![Abnormal Shutdown Guard](images/abnormal-shutdown.png) |
 
 ## B.3 Complete 5-Plugin Menu Tables
 

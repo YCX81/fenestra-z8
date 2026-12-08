@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 33625,
-      "sha256": "3c49dc7de630a5bb22e1865b83a6c7b62001d00787118d8cb98f485f163880d8"
+      "bytes": 33646,
+      "sha256": "23b9a07ab7dd09cca8146a702a3dd14c33667856a2b340389de2b58ff8d43b04"
     },
     {
       "path": "README.zh-CN.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "docs/features-and-usage.md",
-      "bytes": 48010,
-      "sha256": "27ad0b4d678d0a47b8a59335e3e8d9b3c5082525cd09d49592159e0d2ae77728"
+      "bytes": 48031,
+      "sha256": "9b87bd934e55aec947dabe6e14ea20e941fd87275350527e97fac4a28dd478ea"
     },
     {
       "path": "docs/features-and-usage.zh-CN.md",
@@ -302,6 +302,11 @@
       "sha256": "e1678ea710a30778b278c8e650d8b671f2c062368667e10f87b4afaa9f8af7ef"
     },
     {
+      "path": "docs/images/v717-fenestra-home-en.png",
+      "bytes": 89265,
+      "sha256": "1d7e9c3e63678e2eef332ffacb333d2093287ba1f9e55f65d11688cb6b2a1d79"
+    },
+    {
       "path": "docs/images/v717-fenestra-home-zh.png",
       "bytes": 92545,
       "sha256": "24d65289808d49acac020ac31639833c8d8053a3b7717b95e72a3335f7bc1b9b"
@@ -352,6 +357,11 @@
       "sha256": "cec2a6b11978d197a6244c62fab43c4bb28a530b457735d5601a79ff71e21750"
     },
     {
+      "path": "docs/images/v717-plugin-manager-5wlm-en.png",
+      "bytes": 64419,
+      "sha256": "66f233d44d169f0b83788e57ecf9987e952e3f785c0a16d32da0e1734d46372d"
+    },
+    {
       "path": "docs/images/v717-plugin-manager-5wlm-zh.png",
       "bytes": 88191,
       "sha256": "61676aa739e0fb3c8d99dbac8f6355ca55a1f6a51882996b6173f22b287f3289"
@@ -372,14 +382,29 @@
       "sha256": "ec6f3d0e9cada050841a21d0f82c996789375721a180b966d973d97214c7e00f"
     },
     {
+      "path": "docs/images/v717r25-ext-filmsim-en.png",
+      "bytes": 117539,
+      "sha256": "1ed7fda2ef4e4721d5042aefee6a78c31faa0a9a1eca11fef6436c987f2458dd"
+    },
+    {
       "path": "docs/images/v717r25-ext-filmsim-zh.png",
       "bytes": 132679,
       "sha256": "d9979e7fb8f145c0016811f9a89784617846a1afcaa2a2c8d0182466a2eeb17f"
     },
     {
+      "path": "docs/images/v717r25-ext-livephoto-en.png",
+      "bytes": 121063,
+      "sha256": "a2bfc41bffdcea12579f8b83dd3d1bb119d4ff9f7fe7abc7dda4c097f094fd46"
+    },
+    {
       "path": "docs/images/v717r25-ext-livephoto-zh.png",
       "bytes": 138696,
       "sha256": "57e1bdf302dbd8d2e8508b9abd00eafe72d0a365a4af88c0df471798549ec662"
+    },
+    {
+      "path": "docs/images/v717r25-ext-root-en.png",
+      "bytes": 128684,
+      "sha256": "51d2ea21e91d3509784d2574c67a28712487c2ebdc117c98ed8edecb5c08dfd3"
     },
     {
       "path": "docs/images/v717r25-ext-root-zh.png",
@@ -402,6 +427,11 @@
       "sha256": "e9c624706e5db38d6a19ae42308067c7be10205e647cbd6e49a2516d2789a003"
     },
     {
+      "path": "docs/images/v717r25-photo-lut-selected-en.png",
+      "bytes": 32493,
+      "sha256": "8bfb4e370e06529688d6c1988ad2ce96f520577247417c700b6977de1aecc458"
+    },
+    {
       "path": "docs/images/v717r25-photo-lut-selected-zh.png",
       "bytes": 36551,
       "sha256": "72fe03f1c6e58930c625979eed8bcd5fd3542ac6fb9a7d9d36db5c727a76436c"
@@ -417,14 +447,29 @@
       "sha256": "8329f8fb93efa8a269ba10f3c40381e2f28e40140c7e3ef66698ef1b751c2e4f"
     },
     {
+      "path": "docs/images/v717r25-safe-bypass-flag-en.png",
+      "bytes": 99958,
+      "sha256": "d73f5e1afa942b232928323070f6f83bd14d1b0c3af907e7bdb2cda0c1ec3664"
+    },
+    {
       "path": "docs/images/v717r25-safe-bypass-flag-zh.png",
       "bytes": 98964,
       "sha256": "c4cca34176cd79309f689defde4b9c065129649585e2d57af78ea5878e0e70b9"
     },
     {
+      "path": "docs/images/v717r25-safe-bypass-nocard-en.png",
+      "bytes": 98593,
+      "sha256": "a507edcb58fa0cb5d4846e46516cb2ef7e7d9df6ec90ec31866f15732ff8ecfa"
+    },
+    {
       "path": "docs/images/v717r25-safe-bypass-nocard-zh.png",
       "bytes": 101406,
       "sha256": "56cfde5b1a63fd4779da509cdf9ffbbd441ffafc2cce4a53ac52b3de8072d22e"
+    },
+    {
+      "path": "docs/images/v717r25-setup-menu-en.png",
+      "bytes": 130477,
+      "sha256": "d1d0ae800ea30c6924359767fcbb7c843201cbbc718ab0393ce864f38f31ebdf"
     },
     {
       "path": "docs/images/v717r25-setup-menu-zh.png",
@@ -447,9 +492,19 @@
       "sha256": "aa38e92194b972c141a99fefb63118f196135d781cb71711ece03e28ad16215b"
     },
     {
+      "path": "docs/images/v717r31-ext-diag-c416-en.png",
+      "bytes": 109532,
+      "sha256": "fae855c3cd818483c2d0b1feb5d17861fb8d954cfffe7850464857c0596fcdf2"
+    },
+    {
       "path": "docs/images/v717r31-ext-diag-c416.png",
       "bytes": 122704,
       "sha256": "107111126c11eb3e08db503c79d581954e68fcaceb81a40e2a8fd6281c57dff5"
+    },
+    {
+      "path": "docs/images/v717r31-firmware-c416-en.png",
+      "bytes": 40117,
+      "sha256": "78ea519074591bac4291d53d333df0bfba0570a0dc0c87cef8f9b67068065e9f"
     },
     {
       "path": "docs/images/v717r31-firmware-c416.png",
@@ -457,9 +512,19 @@
       "sha256": "0a536ebc4f6fedfcdc6a3b0c08a2e65a7d9c8addf467407b11881ebe11f311a8"
     },
     {
+      "path": "docs/images/v717r31-g1-imenu-bound-sq-en.png",
+      "bytes": 80057,
+      "sha256": "0cd4034b2e0bdc1022c21a591a7d5759623cef81b2eaebd619206285da8617ed"
+    },
+    {
       "path": "docs/images/v717r31-g1-imenu-bound-sq.png",
       "bytes": 78433,
       "sha256": "e7246347da6cef1ffba466f4537191e25219fbbfbb9e05d1a6b508eb50790df2"
+    },
+    {
+      "path": "docs/images/v717r31-g2-fn2-bound-sq-en.png",
+      "bytes": 169898,
+      "sha256": "2bbba6dcc85ec2250a6b8067a957e424d6bfde1e39b6a6b6a5eb1c9e7d24b0ac"
     },
     {
       "path": "docs/images/v717r31-g2-fn2-bound-sq.png",
@@ -472,14 +537,29 @@
       "sha256": "7edd8f7e4dff62962741208b79401f296f5c8561a0501c8dacf959ed47e1941c"
     },
     {
+      "path": "docs/images/v717r31-page551-sq-menu-en.png",
+      "bytes": 112261,
+      "sha256": "b0d207724be743061510aa65c7a08abb61d835d30d044152bdf5535f1f5c976a"
+    },
+    {
       "path": "docs/images/v717r31-page551-sq-menu.png",
       "bytes": 137176,
       "sha256": "1e708ad191a26dee1854142b27cbb86cb0f5b8575d79d9c1c398bc9200bb9037"
     },
     {
+      "path": "docs/images/v717r31-video-imenu-sq-live-en.png",
+      "bytes": 107513,
+      "sha256": "3a083f8bc3e66d142d5a1a5db9ac014fc2dacf257642a829ec08ecf02f1a09c0"
+    },
+    {
       "path": "docs/images/v717r31-video-imenu-sq-live.png",
       "bytes": 117526,
       "sha256": "28c9988f63692417ebc539eca9121e50d7f42ca200f43e05169f665fd067b02f"
+    },
+    {
+      "path": "docs/images/v717r31-video-menu-row45-sq-en.png",
+      "bytes": 121429,
+      "sha256": "b86ae78bcb2c4b1c8d8f4c175c75f871b8389ccac2270f7786ef0c39a871c56d"
     },
     {
       "path": "docs/images/v717r31-video-menu-row45-sq.png",

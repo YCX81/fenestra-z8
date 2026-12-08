@@ -37,13 +37,13 @@ It spans three clearly organized tracks — centered on our latest **`V71.7-r31`
 
 | Video Shooting Menu Row 45: `Slow & Quick (S&Q)` | Native S&Q Submenu (`Page 0x551`, `Slow -> 24p`) |
 | :---: | :---: |
-| ![Video Menu Row 45 S&Q](docs/images/v717r31-video-menu-row45-sq.png) | ![Page 0x551 S&Q Menu](docs/images/v717r31-page551-sq-menu.png) |
+| ![Video Menu Row 45 S&Q](docs/images/v717r31-video-menu-row45-sq-en.png) | ![Page 0x551 S&Q Menu](docs/images/v717r31-page551-sq-menu-en.png) |
 | **`g2` Custom Controls: `Fn2` Bound to S&Q** | **`g1` Video `i`-Menu: Native `S&Q` Tile (`0x810C`)** |
-| ![g2 Fn2 Bound to S&Q](docs/images/v717r31-g2-fn2-bound-sq.png) | ![g1 Video i-Menu S&Q Tile](docs/images/v717r31-g1-imenu-bound-sq.png) |
-| **Video LiveView: `Fn2` Hold + Dial Yellow `[S&Q]` Pill** | **Video `i`-Menu Live Dial Switching (`Slow 30p`)** |
-| ![LiveView Fn2 Hold S&Q Pill](docs/images/v717r31-liveview-sq-hold-dial.png) | ![Video i-Menu S&Q Live](docs/images/v717r31-video-imenu-sq-live.png) |
+| ![g2 Fn2 Bound to S&Q](docs/images/v717r31-g2-fn2-bound-sq-en.png) | ![g1 Video i-Menu S&Q Tile](docs/images/v717r31-g1-imenu-bound-sq-en.png) |
+| **Video LiveView: `Fn2` Hold + Dial Yellow `[S&Q]` Pill** | **Video `i`-Menu Live Dial Switching (`Slow 25p`)** |
+| ![LiveView Fn2 Hold S&Q Pill](docs/images/v717r31-liveview-sq-hold-dial.png) | ![Video i-Menu S&Q Live](docs/images/v717r31-video-imenu-sq-live-en.png) |
 | **Native Firmware Version Confirming `C 4.16`** | **`Z8 Extensions → Diagnostics` (`C 4.16 Pure EL1 +USB`)** |
-| ![Firmware Version C 4.16](docs/images/v717r31-firmware-c416.png) | ![Diagnostics C 4.16](docs/images/v717r31-ext-diag-c416.png) |
+| ![Firmware Version C 4.16](docs/images/v717r31-firmware-c416-en.png) | ![Diagnostics C 4.16](docs/images/v717r31-ext-diag-c416-en.png) |
 
 | 3-Style Optical HDF: `Standard` | 3-Style Optical HDF: `Black Mist` | 3-Style Optical HDF: `White Mist` |
 | :---: | :---: | :---: |
@@ -53,17 +53,17 @@ It spans three clearly organized tracks — centered on our latest **`V71.7-r31`
 
 | Setup Menu Row 0: `Z8 Extensions` | `Z8 Extensions` Root (`Pure EL1 (A:)`) |
 | :---: | :---: |
-| ![Setup Menu Row 0 Z8 Extensions](docs/images/v717r25-setup-menu-zh.png) | ![Z8 Extensions Root Menu](docs/images/v717r25-ext-root-zh.png) |
+| ![Setup Menu Row 0 Z8 Extensions](docs/images/v717r25-setup-menu-en.png) | ![Z8 Extensions Root Menu](docs/images/v717r25-ext-root-en.png) |
 | **Subview 1: `Live Photo` (`Primary 100LIVE_` + Stats)** | **Subview 2: `Film Sim / HDF` (Zf Grain + 3-Style HDF)** |
-| ![Live Photo Subview](docs/images/v717r25-ext-livephoto-zh.png) | ![FilmSim and HDF Subview](docs/images/v717r25-ext-filmsim-zh.png) |
+| ![Live Photo Subview](docs/images/v717r25-ext-livephoto-en.png) | ![FilmSim and HDF Subview](docs/images/v717r25-ext-filmsim-en.png) |
 | **Photo Shooting Menu Row 47: `Select LUT` (`Ready`)** | **Live View with Real-Time 3D LUT Active** |
-| ![Photo Menu Select LUT](docs/images/v717r25-photo-lut-selected-zh.png) | ![Live View LUT Active](docs/images/v717r25-liveview-lut-active.png) |
+| ![Photo Menu Select LUT](docs/images/v717r25-photo-lut-selected-en.png) | ![Live View LUT Active](docs/images/v717r25-liveview-lut-active.png) |
 | **Live View `◎ LIVE` 12/12 Bright White Ready** | **Single Playback Top-Left `◎ LIVE` Badge** |
 | ![Live View Ready](docs/images/v717r25-liveview-ready.png) | ![Playback LIVE Badge](docs/images/v717r25-playback-live-badge.png) |
 | **Playback `REC` Native Movie Bridge Handoff** | **Native EX MCU Driven EVF Composite** |
 | ![Playback REC Bridge](docs/images/v717r25-playback-rec-bridge.png) | ![EVF Composite](docs/images/v717r25-evf-composite.png) |
 | **Safe Bypass (`No Card` / No `FENESTRA/`, `0 B`)** | **Safe Bypass (`SAFE.FLAG` Detected, `0 B`)** |
-| ![Safe Bypass No Card](docs/images/v717r25-safe-bypass-nocard-zh.png) | ![Safe Bypass SAFE.FLAG](docs/images/v717r25-safe-bypass-flag-zh.png) |
+| ![Safe Bypass No Card](docs/images/v717r25-safe-bypass-nocard-en.png) | ![Safe Bypass SAFE.FLAG](docs/images/v717r25-safe-bypass-flag-en.png) |
 
 ---
 

@@ -1104,14 +1104,14 @@
         "zh-Hant": "純淨 EL1 套件（無 Fenestra）"
       },
       "summary": {
-        "en": "Recommended V71.7-r31 (C 4.16) Pure EL1: zero .wlm, native Z8 Extensions & Video S&Q menus, 3-style HDF, dynamic Grain, Live Photo, LUT & NFP v0.5.1",
-        "zh-Hans": "推荐 V71.7-r31（C 4.16）纯净 EL1：零 .wlm、原生扩展与视频 S&Q 菜单、三风格 HDF、动态颗粒、实况、LUT 与重定位 NFP v0.5.1",
-        "zh-Hant": "推薦 V71.7-r31（C 4.16）純淨 EL1：零 .wlm、原生擴充與短片 S&Q 選單、三風格 HDF、動態顆粒、實況、LUT 與重定位 NFP v0.5.1"
+        "en": "Recommended V71.7-r32 (C 4.17) Pure EL1: zero .wlm, native Z8 Extensions & Video S&Q menus, 3-style HDF, dynamic Grain, Live Photo, LUT & NFP v0.5.1",
+        "zh-Hans": "推荐 V71.7-r32（C 4.17）纯净 EL1：零 .wlm、原生扩展与视频 S&Q 菜单、三风格 HDF、动态颗粒、实况、LUT 与重定位 NFP v0.5.1",
+        "zh-Hant": "推薦 V71.7-r32（C 4.17）純淨 EL1：零 .wlm、原生擴充與短片 S&Q 選單、三風格 HDF、動態顆粒、實況、LUT 與重定位 NFP v0.5.1"
       },
       "intro": {
-        "en": "Recommended V71.7-r31 (C 4.16) No-Fenestra Pure EL1 edition with zero .wlm plugins and zero STARTUP-Z8.0. Integrates 12 Mbps Live Photo (Primary 100LIVE_, PAIRQ power-loss resume, AF-S EV_C0 gate), CEVA-XM6 dynamic Film Grain & 3-style optical HDF (Standard / Black Mist / White Mist), real-time 3D LUT grading, C64 slots, Portrait Video, dual-pipeline ProRes/N-RAW/H.265/H.264 Slow & Quick Motion (S&Q) with native Video Menu Row 45 (Page 0x551) / g2 / g1 bindings, and read-only WinLab USB PTP diagnostics. Automatically includes all four relocated NFP v0.5.1 groups and exports only Z_8_NNNN.bin. Mutually exclusive with the Fenestra edition.",
-        "zh-Hans": "推荐的 V71.7-r31（C 4.16）无 Fenestra 纯净 EL1 版，无需任何 .wlm 插件与 STARTUP-Z8.0。原生集成 12 Mbps 实况照片（主卡 100LIVE_、PAIRQ 断电续传、AF-S EV_C0 门控）、CEVA-XM6 动态胶片颗粒与三风格光学柔焦 HDF（标准／黑柔／白柔）、实时 3D LUT 调色、C64 滤镜槽、竖屏录像、全编码管线 ProRes／N-RAW／H.265／H.264 慢与快动作（S&Q，含视频菜单第 45 项 Page 0x551 与 g2／g1 原生入口）及只读 WinLab USB PTP 诊断。自动包含重定位后的全部四组 NFP v0.5.1 功能，仅导出单固件 .bin。与 Fenestra 版互斥。",
-        "zh-Hant": "推薦的 V71.7-r31（C 4.16）無 Fenestra 純淨 EL1 版，無須任何 .wlm 外掛與 STARTUP-Z8.0。原生整合 12 Mbps 實況相片（主卡 100LIVE_、PAIRQ 斷電續傳、AF-S EV_C0 門控）、CEVA-XM6 動態底片顆粒與三風格光學柔焦 HDF（標準／黑柔／白柔）、即時 3D LUT 調色、C64 濾鏡槽、直式錄影、全編碼管線 ProRes／N-RAW／H.265／H.264 慢與快動作（S&Q，含短片選單第 45 項 Page 0x551 與 g2／g1 原生入口）及唯讀 WinLab USB PTP 診斷。自動包含重定位後的全部四組 NFP v0.5.1 功能，僅匯出單一韌體 .bin。與 Fenestra 版互斥。"
+        "en": "Recommended V71.7-r32 (C 4.17) No-Fenestra Pure EL1 edition with zero .wlm plugins and zero STARTUP-Z8.0. Integrates 12 Mbps Live Photo (Primary 100LIVE_, PAIRQ power-loss resume, AF-S EV_C0 gate), CEVA-XM6 dynamic Film Grain & 3-style optical HDF (Standard / Black Mist / White Mist), real-time 3D LUT grading, C64 slots, Portrait Video, dual-pipeline ProRes/N-RAW/H.265/H.264 Slow & Quick Motion (S&Q) with native Video Menu Row 45 (Page 0x551) / g2 / g1 bindings, and read-only WinLab USB PTP diagnostics. Automatically includes all four relocated NFP v0.5.1 groups and exports only Z_8_NNNN.bin. Mutually exclusive with the Fenestra edition.",
+        "zh-Hans": "推荐的 V71.7-r32（C 4.17）无 Fenestra 纯净 EL1 版，无需任何 .wlm 插件与 STARTUP-Z8.0。原生集成 12 Mbps 实况照片（主卡 100LIVE_、PAIRQ 断电续传、AF-S EV_C0 门控）、CEVA-XM6 动态胶片颗粒与三风格光学柔焦 HDF（标准／黑柔／白柔）、实时 3D LUT 调色、C64 滤镜槽、竖屏录像、全编码管线 ProRes／N-RAW／H.265／H.264 慢与快动作（S&Q，含视频菜单第 45 项 Page 0x551 与 g2／g1 原生入口）及只读 WinLab USB PTP 诊断。自动包含重定位后的全部四组 NFP v0.5.1 功能，仅导出单固件 .bin。与 Fenestra 版互斥。",
+        "zh-Hant": "推薦的 V71.7-r32（C 4.17）無 Fenestra 純淨 EL1 版，無須任何 .wlm 外掛與 STARTUP-Z8.0。原生整合 12 Mbps 實況相片（主卡 100LIVE_、PAIRQ 斷電續傳、AF-S EV_C0 門控）、CEVA-XM6 動態底片顆粒與三風格光學柔焦 HDF（標準／黑柔／白柔）、即時 3D LUT 調色、C64 濾鏡槽、直式錄影、全編碼管線 ProRes／N-RAW／H.265／H.264 慢與快動作（S&Q，含短片選單第 45 項 Page 0x551 與 g2／g1 原生入口）及唯讀 WinLab USB PTP 診斷。自動包含重定位後的全部四組 NFP v0.5.1 功能，僅匯出單一韌體 .bin。與 Fenestra 版互斥。"
       },
       "includes": [
         {
@@ -1217,9 +1217,9 @@
             "zh-Hant": "原生全編碼管線 S&Q（慢動作建議 60p/120p）；USB PTP 嚴格唯讀"
           },
           "detail": {
-            "en": "V71.7-r31 (C 4.16, Build ID 0xb99c5ff2) supports S&Q across H.265, H.264, ProRes 422 HQ, ProRes RAW HQ and N-RAW with dual VPS/SPS VUI + NCTG Tag 0x0016 + auto-mute, plus native Video Menu Row 45 / g2 / g1 controls. Set video frame rate to 60p (2.5x) or 120p (5x) for obvious slow motion. WinLab USB PTP is strictly read-only.",
-            "zh-Hans": "V71.7-r31（C 4.16，构建 ID 0xb99c5ff2）在 H.265、H.264、ProRes 422 HQ、ProRes RAW HQ 与 N-RAW 全管线支持 S&Q（同步双层 VPS/SPS VUI + NCTG Tag 0x0016 并自动静音），并提供原生视频菜单第 45 项与 g2／g1 快捷控制。拍摄明显慢动作请设为 60p（2.5×）或 120p（5×）；WinLab USB PTP 严格只读。",
-            "zh-Hant": "V71.7-r31（C 4.16，建置 ID 0xb99c5ff2）在 H.265、H.264、ProRes 422 HQ、ProRes RAW HQ 與 N-RAW 全管線支援 S&Q（同步雙層 VPS/SPS VUI + NCTG Tag 0x0016 並自動靜音），並提供原生短片選單第 45 項與 g2／g1 快捷控制。拍攝明顯慢動作請設為 60p（2.5×）或 120p（5×）；WinLab USB PTP 嚴格唯讀。"
+            "en": "V71.7-r32 (C 4.17, Build ID 0xb5d0bef5) supports S&Q across H.265, H.264, ProRes 422 HQ, ProRes RAW HQ and N-RAW with dual VPS/SPS VUI + NCTG Tag 0x0016 + auto-mute, plus native Video Menu Row 45 / g2 / g1 controls. Set video frame rate to 60p (2.5x) or 120p (5x) for obvious slow motion. WinLab USB PTP is strictly read-only.",
+            "zh-Hans": "V71.7-r32（C 4.17，构建 ID 0xb5d0bef5）在 H.265、H.264、ProRes 422 HQ、ProRes RAW HQ 与 N-RAW 全管线支持 S&Q（同步双层 VPS/SPS VUI + NCTG Tag 0x0016 并自动静音），并提供原生视频菜单第 45 项与 g2／g1 快捷控制。拍摄明显慢动作请设为 60p（2.5×）或 120p（5×）；WinLab USB PTP 严格只读。",
+            "zh-Hant": "V71.7-r32（C 4.17，建置 ID 0xb5d0bef5）在 H.265、H.264、ProRes 422 HQ、ProRes RAW HQ 與 N-RAW 全管線支援 S&Q（同步雙層 VPS/SPS VUI + NCTG Tag 0x0016 並自動靜音），並提供原生短片選單第 45 項與 g2／g1 快捷控制。拍攝明顯慢動作請設為 60p（2.5×）或 120p（5×）；WinLab USB PTP 嚴格唯讀。"
           },
           "source": {
             "path": "docs/known-issues.md",
@@ -1234,9 +1234,9 @@
             "zh-Hant": "與 Fenestra 互斥、自動含 NFP v0.5.1、退回前改回 FX"
           },
           "detail": {
-            "en": "Cannot be combined with the Fenestra edition; automatically includes all four relocated NFP v0.5.1 groups. Prior r25/r29 builds were physical-camera tested; current V71.7-r31 (C 4.16, Z_8_0416.bin) awaits physical-camera sign-off — do not use for irreplaceable work, and return Image Area to FX before flashing stock firmware.",
-            "zh-Hans": "与 Fenestra 版互斥，自动整合重定位后的全部四组 NFP v0.5.1 功能。前序 r25／r29 已完成真机验证，当前 V71.7-r31（C 4.16，Z_8_0416.bin）尚待真机签收，请勿用于不可替代的工作；刷回原厂固件前请先把图像区域改回 FX。",
-            "zh-Hant": "與 Fenestra 版互斥，自動整合重定位後的全部四組 NFP v0.5.1 功能。前序 r25／r29 已完成實機驗證，目前 V71.7-r31（C 4.16，Z_8_0416.bin）尚待實機簽收，請勿用於不可取代的工作；退回原廠韌體前請先將影像區域改回 FX。"
+            "en": "Cannot be combined with the Fenestra edition; automatically includes all four relocated NFP v0.5.1 groups. Prior r25/r29 builds were physical-camera tested; current V71.7-r32 (C 4.17, Z_8_0417.bin) awaits physical-camera sign-off — do not use for irreplaceable work, and return Image Area to FX before flashing stock firmware.",
+            "zh-Hans": "与 Fenestra 版互斥，自动整合重定位后的全部四组 NFP v0.5.1 功能。前序 r25／r29 已完成真机验证，当前 V71.7-r32（C 4.17，Z_8_0417.bin）尚待真机签收，请勿用于不可替代的工作；刷回原厂固件前请先把图像区域改回 FX。",
+            "zh-Hant": "與 Fenestra 版互斥，自動整合重定位後的全部四組 NFP v0.5.1 功能。前序 r25／r29 已完成實機驗證，目前 V71.7-r32（C 4.17，Z_8_0417.bin）尚待實機簽收，請勿用於不可取代的工作；退回原廠韌體前請先將影像區域改回 FX。"
           },
           "source": {
             "path": "docs/known-issues.md",

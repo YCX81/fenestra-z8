@@ -2,7 +2,7 @@
 
 Supports both:
 - 'live-filmsim' (Fenestra 5-plugin edition, V71.7-r17)
-- 'live-filmsim-nofenestra' (No-Fenestra Pure EL1 + native Page 0x5D5 & Native S&Q, V71.7-r31)
+- 'live-filmsim-nofenestra' (No-Fenestra Pure EL1 + native Page 0x5D5 & Native S&Q, V71.7-r32)
 
 Uses only Python stdlib modules included in macos/runtime.json.
 """

@@ -129,13 +129,13 @@ final class BuildIntegrationTests: XCTestCase {
         let (_, allProblems) = try await checkFeatures(env, dir, features: BuilderModel.selectAllFeatures)
         for problem in allProblems { XCTFail(problem) }
 
-        // 3. Verified V71.7-r31 C 4.16 reference build matches the exact published Z_8_0416.bin SHA-256.
+        // 3. Verified V71.7-r32 C 4.17 reference build matches the exact published Z_8_0417.bin SHA-256.
         let c416Folder = dir.appendingPathComponent("app-c416-ref")
         let outcome = try await BuildPipeline(runner: ToolRunner(layout: env.layout))
-            .run(request(env, [.liveFilmsimNoFenestra], version: "04.16", tag: "p0", folder: c416Folder)) { _ in }
-        XCTAssertEqual(outcome.fileName, "Z_8_0416.bin")
-        XCTAssertEqual(outcome.identity, "04.16.p0")
-        XCTAssertEqual(outcome.sha256, "f3805d446033e5410eb499588ac8458c433aa52f6d2c2101512173ede89ac3f5")
+            .run(request(env, [.liveFilmsimNoFenestra], version: "04.17", tag: "p0", folder: c416Folder)) { _ in }
+        XCTAssertEqual(outcome.fileName, "Z_8_0417.bin")
+        XCTAssertEqual(outcome.identity, "04.17.p0")
+        XCTAssertEqual(outcome.sha256, "a14cd17b3de9c5a33ead0af4dc4926bca6121871e469299247f5693e162ed67a")
         XCTAssertFalse(FileManager.default.fileExists(atPath: c416Folder.appendingPathComponent("FENESTRA").path))
 
         // 4. Selecting both mutually exclusive live editions together is rejected cleanly and writes nothing.

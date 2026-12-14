@@ -73,7 +73,7 @@ SCREENSHOTS.update({
 PUBLIC_LUT = "luts/RWG_Log3G10_F_v1_65.cube"
 PUBLIC_LUT_SHA = "2862a0c6ee17f73d9e83fcee04a706413742b00d53bc538d224a6a70bb3f93da"
 
-# Reviewed V71.7 overlays (Fenestra r17 & No-Fenestra Pure EL1 r31) and companion FENESTRA SD assets (exact SHA-256 pinned).
+# Reviewed V71.7 overlays (Fenestra r17 & No-Fenestra Pure EL1 r32) and companion FENESTRA SD assets (exact SHA-256 pinned).
 REVIEWED_LIVEFILMSIM_ASSETS = {
     'z8livefilmsim/overlay.zlib': 'a9cab78a715f8eeb548fa406eb334dabd1d5747a2bfc14d6fdb64dd5bc72e19a',
     'z8livefilmsim/nofenestra_overlay.zlib': 'c70cc1020902093e742aa4eaf40a891b6a3b715e720cc88acdc74ae245b7ee1b',

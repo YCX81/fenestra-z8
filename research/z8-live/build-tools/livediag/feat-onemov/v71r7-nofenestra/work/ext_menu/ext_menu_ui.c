@@ -146,6 +146,9 @@ static const ExtLabel4 k_hdf_std     = LABEL4("Standard", "标准", "標準", "�
 static const ExtLabel4 k_hdf_bm      = LABEL4("Black Mist", "黑柔 (通透)", "黑柔 (通透)", "ブラックミスト");
 static const ExtLabel4 k_hdf_wm      = LABEL4("White Mist", "白柔 (柔雾)", "白柔 (柔和)", "ホワイトミスト");
 static const ExtLabel4 k_fs_mode     = LABEL4("Apply Mode", "应用模式", "套用模式", "適用モード");
+static const ExtLabel4 k_fs_raw      = LABEL4("RAW (NEF) Preview", "RAW 预览应用", "RAW 預覽套用", "RAW プレビュー");
+static const ExtLabel4 k_raw_hdf     = LABEL4("HDF Only", "仅 HDF", "僅 HDF", "HDF のみ");
+static const ExtLabel4 k_raw_all     = LABEL4("HDF + Grain", "HDF + 颗粒", "HDF + 顆粒", "HDF + グレイン");
 static const ExtLabel4 k_fs_live     = LABEL4("Live Link", "实况视频联动", "實況影片聯動", "ライブ連動");
 static const ExtLabel4 k_fs_wysi     = LABEL4("Live View Preview", "取景实时预览", "取景即時預覽", "ライブプレビュー");
 static const ExtLabel4 k_fs_xm6      = LABEL4("XM6 Engine", "XM6 加速", "XM6 加速", "XM6 エンジン");
@@ -461,7 +464,7 @@ static uint32_t view_row_count(uint32_t view, const ExtSnapshot *s) {
     switch (view) {
     case VIEW_ROOT:    return 8u;
     case VIEW_LIVE:    return 7u;
-    case VIEW_FILMSIM: return 12u;
+    case VIEW_FILMSIM: return 13u;
     case VIEW_LUT:     return 8u;
     case VIEW_C64:     return 6u;
     case VIEW_SQ:      return 7u;
@@ -611,9 +614,13 @@ static void format_row(const ExtUiCtx *u, const ExtSnapshot *s, uint32_t row, ui
                                   (s->fs_cfg.hdf_style == Z8_HDF_STYLE_WHITE_MIST) ? &k_hdf_wm : &k_hdf_std;
             wb_kv_lbl(b, &k_fs_hdf_sty, hs, lang);
         } else if (row == 7u) wb_kv_lbl(b, &k_fs_mode, s->fs_cfg.apply_mode ? &k_per_np3 : &k_global, lang);
-        else if (row == 8u) wb_kv_lbl(b, &k_fs_live, s->fs_cfg.live_link ? &k_on : &k_off, lang);
-        else if (row == 9u) wb_kv_lbl(b, &k_fs_wysi, s->fs_cfg.wysiwyg_preview ? &k_on : &k_off, lang);
-        else if (row == 10u) wb_kv_lbl(b, &k_fs_xm6, s->fs_cfg.xm6_mode ? &k_arm_only : &k_auto, lang);
+        else if (row == 8u) {
+            const ExtLabel4 *rm = (s->fs_cfg.raw_apply == Z8_RAW_APPLY_HDF_ONLY)  ? &k_raw_hdf :
+                                  (s->fs_cfg.raw_apply == Z8_RAW_APPLY_HDF_GRAIN) ? &k_raw_all : &k_off;
+            wb_kv_lbl(b, &k_fs_raw, rm, lang);
+        } else if (row == 9u) wb_kv_lbl(b, &k_fs_live, s->fs_cfg.live_link ? &k_on : &k_off, lang);
+        else if (row == 10u) wb_kv_lbl(b, &k_fs_wysi, s->fs_cfg.wysiwyg_preview ? &k_on : &k_off, lang);
+        else if (row == 11u) wb_kv_lbl(b, &k_fs_xm6, s->fs_cfg.xm6_mode ? &k_arm_only : &k_auto, lang);
         else {
             const ExtLabel4 *ds = (s->xm6_diag_state == Z8_NF_XM6_DIAG_RUNNING) ? &k_diag_busy :
                                   (s->xm6_diag_state == Z8_NF_XM6_DIAG_PASS)    ? &k_diag_pass :
@@ -720,7 +727,7 @@ static void format_row(const ExtUiCtx *u, const ExtSnapshot *s, uint32_t row, ui
 
     case VIEW_DIAG:
         if (row == 0u) wb_cat_w(b, pick4(&k_back_up, lang));
-        else if (row == 1u) wb_kv_a(b, &k_dg_fw, "C 4.16 Pure EL1 +USB", lang);
+        else if (row == 1u) wb_kv_a(b, &k_dg_fw, "C 4.17 Pure EL1 +USB", lang);
         else if (row == 2u) {
             wb_cat_w(b, pick4(&k_dg_saves, lang));
             wb_cat_a(b, ": OK "); wb_cat_u32(b, s->cfg_saves_ok);
@@ -977,15 +984,18 @@ int ext_menu_activate(void *action_arg) {
             c.apply_mode = c.apply_mode ? 0u : 1u;
             ext_cfg_apply_filmsim(&c);
         } else if (row == 8u) {
-            c.live_link = c.live_link ? 0u : 1u;
+            c.raw_apply = (uint8_t)((c.raw_apply + 1u) % Z8_RAW_APPLY_COUNT);
             ext_cfg_apply_filmsim(&c);
         } else if (row == 9u) {
-            c.wysiwyg_preview = c.wysiwyg_preview ? 0u : 1u;
+            c.live_link = c.live_link ? 0u : 1u;
             ext_cfg_apply_filmsim(&c);
         } else if (row == 10u) {
-            c.xm6_mode = c.xm6_mode ? 0u : 1u;
+            c.wysiwyg_preview = c.wysiwyg_preview ? 0u : 1u;
             ext_cfg_apply_filmsim(&c);
         } else if (row == 11u) {
+            c.xm6_mode = c.xm6_mode ? 0u : 1u;
+            ext_cfg_apply_filmsim(&c);
+        } else if (row == 12u) {
             ext_cfg_request_action(Z8_NF_ACT_XM6_DIAG);
         }
         break;

@@ -339,18 +339,34 @@ static int other_card_mounted(uint32_t id){
 }
 static int live_pair_for(PbRuntime*r,uint32_t id){
  int is_jpg=!memcmp(r->native_path+25,".JPG",5);
- if(!is_jpg&&memcmp(r->native_path+25,".NEF",5))return 0;
- /* 1 & 2. Same card: single .MAN read covers both .JPG and .NEF manifests. */
+ int is_hif=!memcmp(r->native_path+25,".HIF",5);
+ int is_nef=!memcmp(r->native_path+25,".NEF",5);
+ if(!is_jpg&&!is_hif&&!is_nef)return 0;
+ /* 1 & 2. Same card: single .MAN read covers .JPG, .HIF, and .NEF manifests. */
  if(live_manifest_card(r,r->native_path))return 1;
- /* 3. Peer card (dual-card RAW(A)+JPG(B) or Backup): probe mounted peer volume
+ /* 3. Peer card (dual-card RAW(A)+JPG/HIF(B) or Backup): probe mounted peer volume
   * only when the same-card sibling extension does not exist (pure read-only). */
  if(other_card_mounted(id)){
   char sibling[64];uint64_t same_size=0;
   memcpy(sibling,r->native_path,30);
-  memcpy(sibling+25,is_jpg?".NEF":".JPG",5);
-  if(readfile(sibling,0,0,0,&same_size)!=0){
-   sibling[0]=(sibling[0]=='A')?'B':'A';
-   if(live_manifest_card(r,sibling))return 1;
+  if(is_jpg||is_hif){
+   memcpy(sibling+25,".NEF",5);
+   if(readfile(sibling,0,0,0,&same_size)!=0){
+    sibling[0]=(sibling[0]=='A')?'B':'A';
+    if(live_manifest_card(r,sibling))return 1;
+   }
+  }else{
+   memcpy(sibling+25,".JPG",5);
+   if(readfile(sibling,0,0,0,&same_size)!=0){
+    memcpy(sibling+25,".HIF",5);
+    if(readfile(sibling,0,0,0,&same_size)!=0){
+     sibling[0]=(sibling[0]=='A')?'B':'A';
+     memcpy(sibling+25,".JPG",5);
+     if(live_manifest_card(r,sibling))return 1;
+     memcpy(sibling+25,".HIF",5);
+     if(live_manifest_card(r,sibling))return 1;
+    }
+   }
   }
  }
  return 0;

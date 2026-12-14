@@ -6468,6 +6468,36 @@ static void test_group_r_v71r27_hdf_3styles(uint8_t *zf_raw, const z8_zf_grain_m
 
 int main(void)
 {
+    {
+        struct filmsim_runtime_context t;
+        memset(&t,0,sizeof(t));
+        struct z8_native_filmsim_photo *p=&t.photo_slot1;
+        t.photo.phase=Z8_NFSP_READY;
+        t.photo.committed=1;
+        t.photo.active_engines=1;
+        p->phase=Z8_NFSP_PENDING;
+        p->cfg.hdf_level=2;
+        p->generation=33;p->shot_seq=8;
+        for(int i=0;i<40;i++)filmsim_photo_worker_step(&t);
+        assert(!z8_nfsp_poll_generation(p,33));
+        assert(!z8_nfsp_yield_pending_hdf(p,32,8,0));
+        assert(!z8_nfsp_yield_pending_hdf(p,33,7,0));
+        p->source_gate=1;
+        assert(!z8_nfsp_yield_pending_hdf(p,33,8,1));p->source_gate=0;
+        p->cfg.hdf_level=0;
+        assert(!z8_nfsp_yield_pending_hdf(p,33,8,1));p->cfg.hdf_level=2;
+        assert(z8_nfsp_yield_pending_hdf(p,33,8,0));
+        assert(z8_nfsp_poll_generation(p,33));
+        assert(t.photo.phase==Z8_NFSP_READY && t.photo.active_engines==1);
+        assert(p->phase==Z8_NFSP_BYPASS && p->photos_bypassed==1);
+        assert(!z8_nfsp_yield_pending_hdf(p,33,8,1));
+        p->phase=Z8_NFSP_COPY;
+        assert(!z8_nfsp_yield_pending_hdf(p,33,8,1));
+        p->phase=Z8_NFSP_PENDING;p->source_gate=0;p->reason=0;p->source_reads_done=0;p->generation=34;
+        assert(z8_nfsp_yield_pending_hdf(p,34,0,1));
+        assert(p->reason==Z8_NFSP_TIMEOUT && p->photos_bypassed==2);
+        puts("PASS HDF READY + PENDING, playback, blocked deadline, stale generation and pins");
+    }
     assert(posix_memalign((void **)&g_host_dram, 512U, HOST_DRAM_SIZE) == 0);
     memset(g_host_dram, 0, HOST_DRAM_SIZE);
 

@@ -199,6 +199,7 @@ static void fs_cfg_finalize(Z8FilmSimConfig *c, uint32_t seq) {
     if (c->zf_blur_mode > Z8_ZF_BLUR_SHARP) c->zf_blur_mode = Z8_ZF_BLUR_DEFAULT;
     if (c->hdf_level > Z8_HDF_STRONG) c->hdf_level = Z8_HDF_OFF;
     if (c->hdf_style > Z8_HDF_STYLE_MAX) c->hdf_style = Z8_HDF_STYLE_STANDARD;
+    if (c->raw_apply > Z8_RAW_APPLY_MAX) c->raw_apply = Z8_RAW_APPLY_OFF;
     c->live_link       = c->live_link ? 1u : 0u;
     c->apply_mode      = c->apply_mode ? 1u : 0u;
     c->xm6_mode        = c->xm6_mode ? 1u : 0u;
@@ -222,6 +223,7 @@ static int fs_cfg_valid(const Z8FilmSimConfig *c) {
         c->zf_size < Z8_ZF_SIZE_MIN || c->zf_size > Z8_ZF_SIZE_MAX ||
         c->zf_blur_mode > 1u || c->hdf_level > Z8_HDF_STRONG ||
         c->hdf_style > Z8_HDF_STYLE_MAX ||
+        c->raw_apply > Z8_RAW_APPLY_MAX ||
         c->live_link > 1u || c->apply_mode > 1u || c->xm6_mode > 1u ||
         c->wysiwyg_preview > 1u)
         return 0;
@@ -236,6 +238,7 @@ static void fs_cfg_default(Z8FilmSimConfig *c) {
     c->zf_blur_mode    = Z8_ZF_BLUR_DEFAULT;
     c->hdf_level       = Z8_HDF_OFF;
     c->hdf_style       = Z8_HDF_STYLE_STANDARD;
+    c->raw_apply       = Z8_RAW_APPLY_OFF;
     c->live_link       = Z8_LIVE_LINK_OFF;
     c->apply_mode      = Z8_FS_APPLY_GLOBAL;
     c->xm6_mode        = Z8_XM6_MODE_AUTO;

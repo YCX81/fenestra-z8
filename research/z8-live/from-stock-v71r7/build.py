@@ -3,14 +3,14 @@
 
 Reconstructs either:
   - `--variant nofenestra` (default, recommended):
-      V71.7-r31 No-Fenestra Pure EL1 (`main.main` and `Z_8_0416.bin`, internal `04.16.p0`,
-      Build ID `0xb99c5ff2`, MAIN SHA-256 `34ab1a4d...`, Package SHA-256 `f3805d44...`).
+      V71.7-r32 No-Fenestra Pure EL1 (`main.main` and `Z_8_0417.bin`, internal `04.17.p0`,
+      Build ID `0xb5d0bef5`, MAIN SHA-256 `4fea9a02...`, Package SHA-256 `a14cd17b...`).
       Zero Fenestra Core, zero `.wlm` plugins, native Setup Menu Row 0 (`Page 0x5D5`),
       read-only WinLab USB PTP diagnostics, 3-style Optical HDF (Standard / Black Mist /
-      White Mist), dynamic twisted-torus Nikon Zf Film Grain + 12 Mbps HEVC Live Photo,
-      AF-S EV_C0 real-exposure HUD gate, dual-pipeline ProRes/N-RAW/H.265/H.264 S&Q
-      with dual VPS/SPS VUI + NCTG Tag 0x0016, and native Nikon S&Q UX integration
-      (Video Shooting Menu Row 45 -> Page 0x551, g2 Custom Controls Row 94, g1 Video i-Menu Row 39).
+      White Mist) with HDA1 async burst/playback fix, 10-bit HLG `.HIF` 256-bit SIMD
+      CEVA-XM6 acceleration, RAW (NEF) preview apply + Auto Image Review (`Picture Review=On`),
+      Page `0x5D6` LUT menu border fix, Live Photo HEIF/HIF & 8-slot stall fix, and
+      dual-pipeline S&Q with TV-standard/FPS coupling & NCTG Tag `0x0017` / `MoviePlayCfg` fix.
   - `--variant fenestra`:
       V71.7-r17 Fenestra 5-plugin SDK edition (`main.main` and `Z_8_0406.bin`, internal
       `04.06.p0`, Build ID `0x03492697`, MAIN SHA-256 `9be010ef...`, Package SHA-256
@@ -86,12 +86,12 @@ EXPECTED_STAGE0_SHA = '1f093eddb1a0a9863ca5282552e997840bace1ad6e64aedd0862405a5
 EXPECTED_R17_MAIN_SHA = '9be010efd0c1db2026857287717d5586577c23e5809f7c37c53ca949a562678b'
 EXPECTED_R17_PKG_SHA = 'e9f84e16b3778e806f2b8f6a376ad0e876cbfce5ca02565a58c6273ca426e27a'
 
-# Pinned No-Fenestra Pure EL1 V71.7-r31 (04.16.p0 / Z_8_0416.bin) reference hashes
-EXPECTED_NF_STAGE0_SHA = '8a7339ed7480e82ec7bfc2de1e968dd36858f7efcc1401794de28dad60f18749'
-EXPECTED_NF_STAGE1_SHA = 'b1769f7d812fb2c50a34aa417b67b52a49e6522a6a8caeb6808a660f6e3ba817'
-EXPECTED_NF_STAGE2_SHA = '948dfad5aec69e5f314c9a4a6dae00b3c1efc04d4ef67f50b3bc77d9e57e27fb'
-EXPECTED_NF_MAIN_SHA = '34ab1a4d092601ce8db1abd3220200e6d7bb481e1d6a32c2dc63c28869e31609'
-EXPECTED_NF_PKG_SHA = 'f3805d446033e5410eb499588ac8458c433aa52f6d2c2101512173ede89ac3f5'
+# Pinned No-Fenestra Pure EL1 V71.7-r32 (04.17.p0 / Z_8_0417.bin) reference hashes
+EXPECTED_NF_STAGE0_SHA = '32a10140b19978c52299375459222c8bd7eccc50d5f1fada224f19299633f08f'
+EXPECTED_NF_STAGE1_SHA = '858634e1be8dbee85e08d43e096834d7326fa9d4f4ce70c4aa83792ca84a7cad'
+EXPECTED_NF_STAGE2_SHA = 'cd4d60db7fbb20f2ab9877fb54bffc301f0a1bb3b99c60a48ae9fc3d7f1388aa'
+EXPECTED_NF_MAIN_SHA = '4fea9a02842524afa46df6ae1be3f266b51865a80492e003aa32057c90c95f8d'
+EXPECTED_NF_PKG_SHA = 'a14cd17b3de9c5a33ead0af4dc4926bca6121871e469299247f5693e162ed67a'
 
 DEPENDENCIES = {
     'r1': ('v0.3.0-r1', 1022549,
@@ -954,7 +954,7 @@ def build_stage1(stage0_path: Path, seed_manifest_path: Path, out: Path, live_cl
             '-c', str(src_fix37 / rel), '-o', str(o),
         ], check=True)
     filmsim_objs = sorted(obj.glob('filmsim_*.o'))
-    assert len(live_objs) == 21 and len(filmsim_objs) == 16
+    assert len(live_objs) == 21 and len(filmsim_objs) == 17
 
     b1_common = [
         '--target=aarch64-none-elf', '-std=c11', '-ffreestanding', '-fno-builtin',
@@ -1822,7 +1822,7 @@ def build_stage1_nofenestra(
             '-c', str(src_fix37 / rel), '-o', str(o),
         ], check=True)
     filmsim_objs = sorted(obj.glob('filmsim_*.o'))
-    assert len(live_objs) == 21 and len(filmsim_objs) == 16
+    assert len(live_objs) == 21 and len(filmsim_objs) == 17
 
     # 4. Build 12 Bank 1 lut_core + lut_preview units (10 scalar + 2 NEON)
     b1_common = [
@@ -1955,6 +1955,8 @@ def build_stage1_nofenestra(
         sq_isp_b_keep_resume=0x40D201E0,
         sq_isp_b_drop_resume=0x40D202F0,
         sq_nctg_fps_resume=0x406D2904,
+        sq_nctg_cap_fps_resume=0x406D29D8,
+        sq_pb_set_cfg_stock=0x40CF3FFC,
         sq_g2_focus_text_resume=0x4053C72C,
         sq_g1_banner_text_resume=0x40523EDC,
     )
@@ -1967,11 +1969,16 @@ SECTIONS {
 
   .ext_menu 0x401b0000 : {
     *v71nf_ext_*.o(.text*)
+    *filmsim_10-z8_hdf_async.c.o(.text*)
     *filmsim_20-z8_xm6_bridge.c.o(.text*)
     *(.ext_menu .ext_menu.*)
     *(.filmsim.pw)
+    *(.r463_ext .r463_ext.*)
+    *(.af_r113 .af_r113.*)
+    *(.ai_core .ai_core.*)
     . = ALIGN(16);
     *v71nf_ext_*.o(.rodata*)
+    *filmsim_10-z8_hdf_async.c.o(.rodata*)
     *filmsim_20-z8_xm6_bridge.c.o(.rodata*)
   }
   ASSERT(. <= 0x401e2000, "Zero-Fenestra .ext_menu bank 0x401B0000..0x401E2000 exhausted")
@@ -2030,7 +2037,7 @@ __FILMSIM__
         'v71r7_b1_layer0_color_neon.c.o',
     }
     all_objs = sorted(obj.glob('*.o'))
-    assert len(all_objs) == 65, len(all_objs)
+    assert len(all_objs) == 66, len(all_objs)
     total_fp = non_kernel_simd = 0
     q_spills = []
     for o in all_objs:
@@ -2197,7 +2204,7 @@ __FILMSIM__
     photo_bytes, photo_patches = patch_photo_v69.apply(
         bytes(hf_img), symbols, expected_base_sha256=sha(bytes(hf_img)), require_bank=True,
     )
-    assert len(photo_patches) == 14
+    assert len(photo_patches) == 25, len(photo_patches)
     for pp in photo_patches:
         hook_records.append(dict(address=pp['address'], size=pp.get('size', 4),
                                  instruction=pp.get('instruction', 'BL'),
@@ -2232,6 +2239,8 @@ __FILMSIM__
         (0x40727C0C, '083140b9', 'sq_audio_mute_b_entry',     False),
         (0x40D201DC, 'bd080034', 'sq_isp_gate_b_entry',       False),
         (0x406D2900, '28a41029', 'sq_nctg_fps_entry',         False),
+        (0x406D29D4, '28a41129', 'sq_nctg_cap_fps_entry',     False),
+        (0x4071AFF0, '03641794', 'sq_pb_cfg_fix_entry',       True),
         (0x4053C728, 'e103162a', 'sq_g2_focus_text_entry',    False),
         (0x40523ED8, '61620091', 'sq_g1_banner_text_entry',   False),
     ]:
@@ -2240,7 +2249,7 @@ __FILMSIM__
         hook_records.append(dict(address=hex(at), size=4, instruction='BL' if is_call else 'B',
                                  symbol=sname, target=hex(symbols[sname])))
 
-    assert len(hook_records) == 82, f'Expected 82 Stage 1 No-Fenestra hooks, got {len(hook_records)}'
+    assert len(hook_records) == 95, f'Expected 95 Stage 1 No-Fenestra hooks, got {len(hook_records)}'
 
     # 12 RAM init patches: Photo LUT (2) + Setup Ext (2) + Native S&Q Video Menu/g2/g1 (8)
     gen_photo_menu_tables = load_mod('gen_photo_menu_tables_nf', lut_menu_src / 'gen_photo_menu_tables.py')
@@ -2325,16 +2334,16 @@ __FILMSIM__
     return s1_main, s1_build_json, s1_ranges_json
 
 
-def stamp_nofenestra_identity_0416(img: bytearray) -> int:
-    """Stamp 04.16.p0 at all 3 MAIN identity sites and recompute Build ID (used for --skip-fontzh)."""
+def stamp_nofenestra_identity_0417(img: bytearray) -> int:
+    """Stamp 04.17.p0 at all 3 MAIN identity sites and recompute Build ID (used for --skip-fontzh)."""
     v0406_old = struct.pack('<3I', 0x52868608, 0x72A605C8, 0x528006C9)
-    v0416_new = struct.pack('<3I', 0x52868608, 0x72A625C8, 0x528006C9)
+    v0417_new = struct.pack('<3I', 0x52868608, 0x72A625C8, 0x528006E9)
     assert bytes(img[0xEB29FC:0xEB2A08]) == v0406_old, '0xEB29FC preimage mismatch'
     assert bytes(img[0x14EAA90:0x14EAA98]) == b'04.06.p0'
     assert bytes(img[-9:-1]) == b'04.06.p0'
-    img[0xEB29FC:0xEB2A08] = v0416_new
-    img[0x14EAA90:0x14EAA98] = b'04.16.p0'
-    img[-9:-1] = b'04.16.p0'
+    img[0xEB29FC:0xEB2A08] = v0417_new
+    img[0x14EAA90:0x14EAA98] = b'04.17.p0'
+    img[-9:-1] = b'04.17.p0'
     return stamp_build_id(img)
 
 
@@ -2387,10 +2396,10 @@ def audit_nofenestra_final(
             assert not (is_tlbi or is_at_s1 or is_ttbr_wr or is_eret), (bname, hex(blo + i * 4), hex(w))
         assert not audit_split_llsc_raw(raw, blo), f'Split LL/SC in {bname}'
 
-    # 3. Verify 04.16.p0 identity at all 3 MAIN sites + Stage 1/2/3 hooks + Build ID
-    assert main_bytes[0xEB29FC:0xEB2A08] == struct.pack('<3I', 0x52868608, 0x72A625C8, 0x528006C9)
-    assert main_bytes[0x14EAA90:0x14EAA98] == b'04.16.p0'
-    assert main_bytes[-9:-1] == b'04.16.p0'
+    # 3. Verify 04.17.p0 identity at all 3 MAIN sites + Stage 1/2/3 hooks + Build ID
+    assert main_bytes[0xEB29FC:0xEB2A08] == struct.pack('<3I', 0x52868608, 0x72A625C8, 0x528006E9)
+    assert main_bytes[0x14EAA90:0x14EAA98] == b'04.17.p0'
+    assert main_bytes[-9:-1] == b'04.17.p0'
     for hr in stage1_ranges['hooks']:
         va = int(hr['address'], 16)
         if hr['instruction'] == 'PTR64':
@@ -2535,16 +2544,16 @@ def main() -> None:
         s2_sha = file_sha(s2_main)
         print(f'  [Stage 2 DONE] stage2.main SHA-256 = {s2_sha}', flush=True)
         if s2_sha == EXPECTED_NF_STAGE2_SHA:
-            print('  [EXACT MATCH] stage2.main matches pinned V71.7-r31 Stage 2 byte-for-byte!', flush=True)
+            print('  [EXACT MATCH] stage2.main matches pinned V71.7-r32 Stage 2 byte-for-byte!', flush=True)
 
-        # Stage 3: Zero-Fenestra FontCJK-ZhUI + 04.16.p0 identity
+        # Stage 3: Zero-Fenestra FontCJK-ZhUI + 04.17.p0 identity
         final_main = out / 'main.main'
         stage3_meta = None
         if args.skip_fontzh:
             img_s3 = bytearray(s2_main.read_bytes())
-            bid_s3 = stamp_nofenestra_identity_0416(img_s3)
+            bid_s3 = stamp_nofenestra_identity_0417(img_s3)
             final_main.write_bytes(img_s3)
-            print(f'=== [Stage 3 / No-Fenestra] Skipped FontCJK-ZhUI (--skip-fontzh); stamped 04.16.p0 (build_id={bid_s3:#010x}) ===', flush=True)
+            print(f'=== [Stage 3 / No-Fenestra] Skipped FontCJK-ZhUI (--skip-fontzh); stamped 04.17.p0 (build_id={bid_s3:#010x}) ===', flush=True)
         else:
             font_path = args.font.resolve() if args.font else find_default_font()
             if not font_path or not font_path.is_file():
@@ -2552,7 +2561,7 @@ def main() -> None:
                     'No CJK TrueType font found for Stage 3 FontCJK-ZhUI. '
                     'Pass --font /path/to/msyh.ttc (or NotoSansCJK-Regular.ttc), or use --skip-fontzh.'
                 )
-            print(f'=== [Stage 3 / No-Fenestra] Building FontCJK-ZhUI + 04.16.p0 from {font_path.name} ===', flush=True)
+            print(f'=== [Stage 3 / No-Fenestra] Building FontCJK-ZhUI + 04.17.p0 from {font_path.name} ===', flush=True)
             s3 = out / 'stage3'
             s3_fonts = s3 / 'fonts'
             s3_fonts.mkdir(parents=True, exist_ok=True)
@@ -2567,8 +2576,8 @@ def main() -> None:
                 '--cjk1', str(s3_fonts / 'cjk_ext_1.hif'),
                 '--cjk2', str(s3_fonts / 'cjk_ext_2.hif'),
                 '--c-src', str(font_zh / 'v68_patch_code.c'),
-                '--version', 'v71r7r31-nofenestra-winlab',
-                '--identity', '04.16.p0',
+                '--version', 'v71r7r32-nofenestra-winlab',
+                '--identity', '04.17.p0',
                 '--out-main', str(final_main), '--out-json', str(s3 / 'main.json'),
             ], check=True)
             stage3_meta = json.loads((s3 / 'main.json').read_text())
@@ -2584,21 +2593,21 @@ def main() -> None:
         )
         print('  [Audit DONE] Whole-image 81.8 MB Zero-Fenestra audit PASSED!', flush=True)
 
-        # Stage 4: Pack Z_8_0416.bin
+        # Stage 4: Pack Z_8_0417.bin
         final_main_sha = file_sha(final_main)
         pkg_sha = None
         if not args.main_only:
-            print('=== [Stage 4 / No-Fenestra] Packing Z_8_0416.bin (04.16.p0) ===', flush=True)
-            pkg_path = out / 'Z_8_0416.bin'
-            pack_update_container(packages['rc2'], stock_pkg, final_main, pkg_path, eg_tag='eg2070_0416p0.bi')
+            print('=== [Stage 4 / No-Fenestra] Packing Z_8_0417.bin (04.17.p0) ===', flush=True)
+            pkg_path = out / 'Z_8_0417.bin'
+            pack_update_container(packages['rc2'], stock_pkg, final_main, pkg_path, eg_tag='eg2070_0417p0.bi')
             pkg_sha = file_sha(pkg_path)
-            print(f'  [Stage 4 DONE] Z_8_0416.bin SHA-256 = {pkg_sha}', flush=True)
+            print(f'  [Stage 4 DONE] Z_8_0417.bin SHA-256 = {pkg_sha}', flush=True)
 
         receipt = {
             'schema': 'v71r7-nofenestra.from-stock-reconstruction/v1',
             'variant': 'nofenestra',
-            'identity': '04.16.p0',
-            'package_filename': 'Z_8_0416.bin' if not args.main_only else None,
+            'identity': '04.17.p0',
+            'package_filename': 'Z_8_0417.bin' if not args.main_only else None,
             'stock_package_sha256': STOCK_PKG_SHA,
             'no_xm6': args.no_xm6,
             'skip_fontzh': args.skip_fontzh,
@@ -2607,8 +2616,8 @@ def main() -> None:
             'stage2_sha256': s2_sha,
             'main_sha256': final_main_sha,
             'package_sha256': pkg_sha,
-            'exact_match_v71r7r31_main': final_main_sha == EXPECTED_NF_MAIN_SHA,
-            'exact_match_v71r7r31_package': pkg_sha == EXPECTED_NF_PKG_SHA,
+            'exact_match_v71r7r32_main': final_main_sha == EXPECTED_NF_MAIN_SHA,
+            'exact_match_v71r7r32_package': pkg_sha == EXPECTED_NF_PKG_SHA,
         }
         (out / 'reconstruction-v71r7-nofenestra.json').write_text(json.dumps(receipt, indent=2) + '\n')
         print(json.dumps(receipt, indent=2), flush=True)

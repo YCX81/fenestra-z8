@@ -1,0 +1,182 @@
+{
+  "schema": "v71-nofenestra.stage1-build/v1",
+  "fenestra_free": true,
+  "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+  "stage0_sha256": "32a10140b19978c52299375459222c8bd7eccc50d5f1fada224f19299633f08f",
+  "stage1_sha256": "858634e1be8dbee85e08d43e096834d7326fa9d4f4ce70c4aa83792ca84a7cad",
+  "build_id": "0xb9776f56",
+  "bytes": 81807709,
+  "changed_bytes_vs_stage0": 510115,
+  "unexplained_bytes": 0,
+  "live_payload_bytes": 107216,
+  "live_free": 3376,
+  "live_primary_start": "0x401e2000",
+  "live_primary_end_exclusive": "0x401fc2d0",
+  "live_free_before_portrait_pb": 2608,
+  "ext_menu_bytes": 196496,
+  "ext_menu_free": 8304,
+  "ext_menu_start": "0x401b0000",
+  "ext_menu_end_exclusive": "0x401dff90",
+  "shutter_bytes": 3872,
+  "shutter_free": 0,
+  "live_extra_bytes": 3300,
+  "live_extra_free": 260,
+  "filmsim_bytes": 163552,
+  "filmsim_free": 288,
+  "lut_core_bytes": 62236,
+  "lut_core_free": 7396,
+  "lut_menu_bytes": 53392,
+  "lut_menu_free": 8048,
+  "live_ui_menu_text": "0x401ec618",
+  "live_review_pop": "0x401e2784",
+  "elf_simd_audit": {
+    "units_compiled": 66,
+    "scalar_units": 61,
+    "neon_kernel_units": 5,
+    "total_fp_instructions": 0,
+    "non_kernel_simd_instructions": 0,
+    "q_spill_instructions": 0,
+    "split_llsc_instructions": 0,
+    "neon_kernel_simd_instructions": {
+      "filmsim_02-z8_hdf_kernels.c.o": 4021,
+      "filmsim_07-z8_zf_grain_kernels.c.o": 896,
+      "filmsim_19-live_scale_neon.c.o": 1428,
+      "v71r7_b1_cube_frame_neon.c.o": 99,
+      "v71r7_b1_layer0_color_neon.c.o": 35
+    },
+    "writable_sections": [],
+    "undefined_symbols": []
+  },
+  "hook_counts": {
+    "live_v37": 16,
+    "compose_live": 4,
+    "review_deferral": 1,
+    "duplex_shutter": 11,
+    "hangfix": 9,
+    "filmsim_photo": 25,
+    "v71r7_layer0_power": 6,
+    "nf_ptp_ro_diag": 3,
+    "sq_motion": 20,
+    "ram_init_patches": 12,
+    "total_stage1_hooks": 95
+  },
+  "ram_init_patches": [
+    {
+      "name": "photo_shooting_menu_parent_desc_ptr",
+      "va": "0xa028f5670",
+      "file_offset": "0x4c00670",
+      "bytes": 8,
+      "symbol": "v71r7_photo_parent_desc",
+      "old_hex": "80c48c020a000000",
+      "new_hex": "d8d6984000000000"
+    },
+    {
+      "name": "photo_lut_child_page_0x5d6_state",
+      "va": "0xa02917d00",
+      "file_offset": "0x4c22d00",
+      "bytes": 96,
+      "symbols": {
+        "offset_0x28": "v71r7_lut_child_vector",
+        "offset_0x50": "v71r7_lut_child_desc"
+      },
+      "old_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "0200d60500000000204d8f020a00000000000000000000000000000000000000000000000000000018e0984000000000000000000000000000000000000000000000000000000000000000000000000040e09840000000000000000000000000"
+    },
+    {
+      "name": "setup_menu_0x297_parent_desc_ptr",
+      "va": "0xa029045b0",
+      "file_offset": "0x4c0f5b0",
+      "bytes": 8,
+      "symbol": "v71nf_setup_parent_desc",
+      "old_hex": "40a08c020a000000",
+      "new_hex": "e0131d4000000000"
+    },
+    {
+      "name": "setup_ext_child_page_0x5d5_state",
+      "va": "0xa02917ca0",
+      "file_offset": "0x4c22ca0",
+      "bytes": 96,
+      "symbols": {
+        "offset_0x28": "v71nf_ext_child_vector",
+        "offset_0x50": "v71nf_ext_child_desc"
+      },
+      "old_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "0200d50500000000204d8f020a000000000000000000000000000000000000000000000000000000c81a1d40000000000000000000000000000000000000000000000000000000000000000000000000f01a1d40000000000000000000000000"
+    },
+    {
+      "name": "video_menu_0x0fe_parent_desc_ptr",
+      "va": "0xa028fac50",
+      "file_offset": "0x4c05c50",
+      "bytes": 8,
+      "symbol": "v71nf_video_parent_desc",
+      "old_hex": "b0128c020a000000",
+      "new_hex": "c8cd1d4000000000"
+    },
+    {
+      "name": "video_sq_child_page_0x551_state",
+      "va": "0xa02914b20",
+      "file_offset": "0x4c1fb20",
+      "bytes": 96,
+      "symbols": {
+        "offset_0x28": "v71nf_sq_video_child_vector",
+        "offset_0x50": "v71nf_sq_video_child_desc"
+      },
+      "old_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "0200510500000000204d8f020a00000000000000000000000000000000000000000000000000000018ce1d40000000000000000000000000000000000000000000000000000000000000000000000000c0d21d40000000000000000000000000"
+    },
+    {
+      "name": "g2_grid_0x1f6_vec_ptr",
+      "va": "0xa02900928",
+      "file_offset": "0x4c0b928",
+      "bytes": 8,
+      "symbol": "v71nf_sq_g2_grid_vector",
+      "old_hex": "88b78e020a000000",
+      "new_hex": "10d31d4000000000"
+    },
+    {
+      "name": "g2_pick_0x235_vec_ptr",
+      "va": "0xa029020c8",
+      "file_offset": "0x4c0d0c8",
+      "bytes": 8,
+      "symbol": "v71nf_sq_g2_pick_vector",
+      "old_hex": "b0b78e020a000000",
+      "new_hex": "38d31d4000000000"
+    },
+    {
+      "name": "g2_pick_0x235_desc_ptr",
+      "va": "0xa029020f0",
+      "file_offset": "0x4c0d0f0",
+      "bytes": 8,
+      "symbol": "v71nf_sq_g2_pick_desc",
+      "old_hex": "50be8b020a000000",
+      "new_hex": "b0e61d4000000000"
+    },
+    {
+      "name": "g1_grid_0x1f4_vec_ptr",
+      "va": "0xa02900868",
+      "file_offset": "0x4c0b868",
+      "bytes": 8,
+      "symbol": "v71nf_sq_g1_grid_vector",
+      "old_hex": "38b78e020a000000",
+      "new_hex": "00e71d4000000000"
+    },
+    {
+      "name": "g1_pick_0x1f5_vec_ptr",
+      "va": "0xa029008c8",
+      "file_offset": "0x4c0b8c8",
+      "bytes": 8,
+      "symbol": "v71nf_sq_g1_pick_vector",
+      "old_hex": "60b78e020a000000",
+      "new_hex": "28e71d4000000000"
+    },
+    {
+      "name": "g1_pick_0x1f5_desc_ptr",
+      "va": "0xa029008f0",
+      "file_offset": "0x4c0b8f0",
+      "bytes": 8,
+      "symbol": "v71nf_sq_g1_pick_desc",
+      "old_hex": "50aa8b020a000000",
+      "new_hex": "70ef1d4000000000"
+    }
+  ]
+}

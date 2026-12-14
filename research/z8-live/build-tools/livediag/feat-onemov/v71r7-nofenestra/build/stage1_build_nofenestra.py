@@ -213,7 +213,7 @@ for rel in live_units:
     subprocess.run([clang, *flags, '-c', str(src_fix37 / rel), '-o', str(o)], check=True)
 
 filmsim_objs = sorted(OBJ.glob('filmsim_*.o'))
-assert len(live_objs) == 21 and len(filmsim_objs) == 16, (len(live_objs), len(filmsim_objs))
+assert len(live_objs) == 21 and len(filmsim_objs) == 17, (len(live_objs), len(filmsim_objs))
 
 # 3b. 12 Bank 1 lut_core + lut_preview units (10 scalar + 2 NEON)
 lut_core_src = SRC / 'lut_core'
@@ -358,6 +358,8 @@ defs.update(
     sq_isp_b_keep_resume=0x40d201e0,
     sq_isp_b_drop_resume=0x40d202f0,
     sq_nctg_fps_resume=0x406d2904,
+    sq_nctg_cap_fps_resume=0x406d29d8,
+    sq_pb_set_cfg_stock=0x40cf3ffc,
     sq_g2_focus_text_resume=0x4053c72c,
     sq_g1_banner_text_resume=0x40523edc,
 )
@@ -371,11 +373,16 @@ SECTIONS {{
 
   .ext_menu 0x401b0000 : {{
     *v71nf_ext_*.o(.text*)
+    *filmsim_10-z8_hdf_async.c.o(.text*)
     *filmsim_20-z8_xm6_bridge.c.o(.text*)
     *(.ext_menu .ext_menu.*)
     *(.filmsim.pw)
+    *(.r463_ext .r463_ext.*)
+    *(.af_r113 .af_r113.*)
+    *(.ai_core .ai_core.*)
     . = ALIGN(16);
     *v71nf_ext_*.o(.rodata*)
+    *filmsim_10-z8_hdf_async.c.o(.rodata*)
     *filmsim_20-z8_xm6_bridge.c.o(.rodata*)
   }}
   ASSERT(. <= 0x401e2000, "Zero-Fenestra .ext_menu bank 0x401B0000..0x401E2000 exhausted")
@@ -440,7 +447,7 @@ total_fp = 0
 non_kernel_simd = 0
 q_spills = []
 all_objs = sorted(OBJ.glob('*.o'))
-assert len(all_objs) == 65, len(all_objs)
+assert len(all_objs) == 66, len(all_objs)
 for o in all_objs:
     dis = subprocess.check_output(['llvm-objdump', '-d', str(o)], text=True)
     fp_cnt = simd_cnt = insns = 0
@@ -565,6 +572,7 @@ for req_ext in ('v71nf_setup_parent_desc', 'v71nf_ext_child_vector', 'v71nf_ext_
                 'sq_imenu_enable_entry', 'sq_imenu_tile0_entry', 'sq_imenu_banner_entry',
                 'sq_bmp_desc_entry', 'sq_bmp_ptr_entry', 'sq_rec_orient_lock_entry',
                 'sq_muxer_b_fps_entry', 'sq_audio_mute_b_entry', 'sq_isp_gate_b_entry', 'sq_nctg_fps_entry',
+                'sq_nctg_cap_fps_entry', 'sq_pb_cfg_fix_entry',
                 'sq_g2_focus_text_entry', 'sq_g1_banner_text_entry',
                 'v71nf_video_parent_desc', 'v71nf_sq_video_child_vector', 'v71nf_sq_video_child_desc',
                 'v71nf_sq_g2_grid_vector', 'v71nf_sq_g2_pick_vector', 'v71nf_sq_g2_pick_desc',
@@ -693,13 +701,13 @@ for h in hangfix_spec['hooks']:
     hook_records.append(rec)
 hangfix_bytes = bytes(hangfix_img)
 
-# 6h. 14 FilmSim photo hooks via patch_photo_v69.py
+# 6h. 25 FilmSim photo hooks via patch_photo_v69.py (14 base + 2 Auto Review + 9 HEVC/HIF10 Still)
 sys.path.insert(0, str(SRC / 'filmsim'))
 import patch_photo_v69
 photo_bytes, photo_patches = patch_photo_v69.apply(
     hangfix_bytes, symbols, expected_base_sha256=sha(hangfix_bytes), require_bank=True
 )
-assert len(photo_patches) == 14
+assert len(photo_patches) == 25, len(photo_patches)
 for pp in photo_patches:
     hook_records.append(dict(group='filmsim_photo', **pp))
 
@@ -759,6 +767,8 @@ SQ_HOOKS = [
     (0x40727c0c, '083140b9', 'sq_audio_mute_b_entry',    False, 'S&Q Pipeline B (ProRes/N-RAW) audio format auto-mute'),
     (0x40d201dc, 'bd080034', 'sq_isp_gate_b_entry',      False, 'S&Q Pipeline B (ProRes/N-RAW) ISP frame decimation gate'),
     (0x406d2900, '28a41029', 'sq_nctg_fps_entry',        False, 'S&Q Nikon NCTG Tag 0x0016 playback fps override'),
+    (0x406d29d4, '28a41129', 'sq_nctg_cap_fps_entry',    False, 'S&Q Nikon NCTG Tag 0x0017 capture fps match'),
+    (0x4071aff0, '03641794', 'sq_pb_cfg_fix_entry',      True,  'S&Q MoviePlayCfg slow-mo playback sanitizer'),
     (0x4053c728, 'e103162a', 'sq_g2_focus_text_entry',   False, 'S&Q native g2 Page 0x1F6 focus label override'),
     (0x40523ed8, '61620091', 'sq_g1_banner_text_entry',  False, 'S&Q native g1 Page 0x1F4 focus banner override'),
 ]
@@ -801,7 +811,7 @@ for rp in ram_init_patches:
     assert bytes(v71r7_img[foff:foff + sz]) == old_b, f"RAM init patch {{rp['name']}} preimage mismatch at {{foff:#x}}"
     v71r7_img[foff:foff + sz] = new_b
 
-assert len(hook_records) == 82, f"Expected 82 Stage 1 Zero-Fenestra ROM hooks, got {{len(hook_records)}}"
+assert len(hook_records) == 95, f"Expected 95 Stage 1 Zero-Fenestra ROM hooks, got {{len(hook_records)}}"
 
 # 6i. Stamp Stage 1 Build ID at 0x401fe060
 final_img = v71r7_img

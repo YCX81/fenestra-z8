@@ -1,8 +1,8 @@
-# Reconstructing `V71.7-r31` (No-Fenestra Pure EL1) & `V71.7-r17` (Fenestra) Directly from Official Nikon Z8 `C3.11` (`Z_8_0311.bin`)
+# Reconstructing `V71.7-r32` (No-Fenestra Pure EL1) & `V71.7-r17` (Fenestra) Directly from Official Nikon Z8 `C3.11` (`Z_8_0311.bin`)
 
 `build.py` in this directory is a **single-machine, clean-room reconstruction entry point** supporting both verified Nikon Z8 `V71.7` firmware tracks:
 
-- **`--variant nofenestra` (default, recommended)**: **`V71.7-r31` No-Fenestra Pure EL1** (`v71r7-nofenestra`, internal `04.16.p0`, `Z_8_0416.bin`, Build ID `0xb99c5ff2`). Zero Fenestra Core, zero `.wlm` plugins, native Setup Menu Row 0 (`Page 0x5D5`), read-only WinLab USB PTP diagnostics, 3-style Optical HDF (`Standard` / `Black Mist` / `White Mist`), dynamic twisted-torus Nikon Zf Film Grain + 12 Mbps HEVC Live Photo, AF-S `EV_C0` real-exposure HUD gate, dual-pipeline ProRes/N-RAW/H.265/H.264 S&Q with dual VPS/SPS VUI + NCTG Tag `0x0016`, and native Nikon S&Q UX integration (Video Shooting Menu Row 45 → Page `0x551`, `g2` Custom Controls Row 94, `g1` Video `i`-Menu Row 39).
+- **`--variant nofenestra` (default, recommended)**: **`V71.7-r32` No-Fenestra Pure EL1** (`v71r7-nofenestra`, internal `04.17.p0`, `Z_8_0417.bin`, Build ID `0xb5d0bef5`). Zero Fenestra Core, zero `.wlm` plugins, native Setup Menu Row 0 (`Page 0x5D5`), read-only WinLab USB PTP diagnostics, 3-style Optical HDF (`Standard` / `Black Mist` / `White Mist`) with HDA1 async burst/playback fix, 10-bit HLG `.HIF` 256-bit SIMD CEVA-XM6 acceleration, RAW (NEF) preview apply + Auto Image Review (`Picture Review=On`), Page `0x5D6` LUT menu border fix, Live Photo HEIF/HIF & 8-slot stall fix, and dual-pipeline S&Q with TV-standard/FPS coupling & NCTG Tag `0x0017` / `MoviePlayCfg` fix.
 - **`--variant fenestra`**: **`V71.7-r17` Fenestra 5-plugin SDK edition** (`v71r7-lut-preview`, internal `04.06.p0`, `Z_8_0406.bin`, Build ID `0x03492697`).
 
 Starting **only** from the user's own official Nikon Z8 `C3.11` update file (`Z_8_0311.bin`, SHA-256 `d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96`) plus the public `fenestra-z8` and `z8-qemu` repositories, `build.py` executes Stages 0 through 4 locally with **zero private intermediate `.main` images** and **zero remote SSH hosts**.
@@ -19,14 +19,14 @@ Starting **only** from the user's own official Nikon Z8 `C3.11` update file (`Z_
 
 ## Quick Start
 
-### 1. Reconstruct `V71.7-r31` No-Fenestra Pure EL1 (`Z_8_0416.bin`, default)
+### 1. Reconstruct `V71.7-r32` No-Fenestra Pure EL1 (`Z_8_0417.bin`, default)
 
 ```bash
 python3 research/z8-live/from-stock-v71r7/build.py \
   --variant nofenestra \
   --stock /path/to/Z_8_0311.bin \
   --qemu-root /path/to/z8-qemu \
-  --output-dir /path/to/out_v71r7_r31
+  --output-dir /path/to/out_v71r7_r32
 ```
 
 ### 2. Reconstruct `V71.7-r17` Fenestra 5-Plugin Edition (`Z_8_0406.bin`)

@@ -1,0 +1,33 @@
+{
+  "version": "v71r7r32-nofenestra-winlab",
+  "identity": "04.17.p0",
+  "base_main_sha256": "cd4d60db7fbb20f2ab9877fb54bffc301f0a1bb3b99c60a48ae9fc3d7f1388aa",
+  "main_sha256": "4fea9a02842524afa46df6ae1be3f266b51865a80492e003aa32057c90c95f8d",
+  "build_id": "0xb5d0bef5",
+  "previous_build_id": "0x6709496a",
+  "overlay": {
+    "va": "0x401fef00",
+    "bytes": 500,
+    "max_bytes": 4224,
+    "free_bytes": 3724,
+    "symbols": {
+      "v68_set_primary_font": "0x401fef00"
+    }
+  },
+  "cjk_ext_1": {
+    "va": "0x408c6000",
+    "bytes": 569095,
+    "sha256": "efca043d12ef6055a2d38308d71fa1d682b61efa1d7351d456bef89dfb9da36a"
+  },
+  "cjk_ext_2": {
+    "va": "0x40b8a000",
+    "bytes": 483182,
+    "sha256": "d3f624c68612ef1a8d2f20a20ec214ca0f1a511014fca73792461e6c9d7aa77a"
+  },
+  "patches": {
+    "0x40880d74": "63f8e517",
+    "0x41184d8c": "080080d2",
+    "0x41184d90": "0818a8f2"
+  },
+  "physical_camera_verified": false
+}

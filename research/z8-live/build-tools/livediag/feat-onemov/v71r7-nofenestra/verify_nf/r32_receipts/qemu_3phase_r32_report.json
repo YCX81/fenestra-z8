@@ -1,0 +1,63 @@
+{
+  "schema": "v71r7r32.qemu-3phase/v1",
+  "version": "v71.7-r32",
+  "identity": "04.17.p0",
+  "build_id": "0xb5d0bef5",
+  "main_sha256": "4fea9a02842524afa46df6ae1be3f266b51865a80492e003aa32057c90c95f8d",
+  "passed": true,
+  "phase1_with_card": {
+    "passed": true,
+    "build_id": "0xb5d0bef5",
+    "boot_phase": 2,
+    "safe_bypass": 0,
+    "enabled_mask": "0x3f",
+    "filmsim_rows": 13,
+    "cfg_saves_ok": 7,
+    "cfg_saves_err": 0,
+    "z8_unk": 0,
+    "z9_unk": 0,
+    "panics": 0,
+    "hdf_diffs": {
+      "off_vs_std": {
+        "rms_rgb": 22.183
+      },
+      "off_vs_bm": {
+        "rms_rgb": 15.454
+      },
+      "off_vs_wm": {
+        "rms_rgb": 29.738
+      },
+      "std_vs_bm": {
+        "rms_rgb": 10.345
+      },
+      "std_vs_wm": {
+        "rms_rgb": 9.21
+      },
+      "bm_vs_wm": {
+        "rms_rgb": 19.122
+      }
+    }
+  },
+  "phase2_nocard_bypass": {
+    "passed": true,
+    "build_id": "0xb5d0bef5",
+    "boot_phase": 3,
+    "safe_bypass": 1,
+    "bypass_reason": 1,
+    "enabled_mask": "0x0",
+    "z8_unk": 0,
+    "z9_unk": 0,
+    "panics": 0
+  },
+  "phase3_safeflag_bypass": {
+    "passed": true,
+    "build_id": "0xb5d0bef5",
+    "boot_phase": 3,
+    "safe_bypass": 1,
+    "bypass_reason": 2,
+    "enabled_mask": "0x0",
+    "z8_unk": 0,
+    "z9_unk": 0,
+    "panics": 0
+  }
+}

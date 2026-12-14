@@ -4,10 +4,15 @@
 
 `fenestra-z8` 是面向 **Nikon Z8（原厂固件 C3.11）** 移植与扩展的开源固件与开发仓库（默认分支：`z8-c311`，上游基础：[WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra) 与 [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) `v0.5.1`）。
 
-本仓库包含三条清晰区分的路线——现已全面演进至 **`V71.7-r31` 无 Fenestra 纯净 EL1 旗舰版（`C 4.16`）**（直接构建于已通过实体 Nikon Z8 真机验证的 `V71.7-r25` `C 4.10` 与 `V71.7-r29` `C 4.14` 稳定基线之上）：
+本仓库包含三条清晰区分的路线——现已更新至 **`V71.7-r32` 无 Fenestra 纯净 EL1 稳定修复版（`C 4.17`）**（直接构建于已通过实体 Nikon Z8 真机验证的 `V71.7-r25` `C 4.10` 与 `V71.7-r29` `C 4.14` 稳定基线之上）：
 
-1. **【最新旗舰 · 纯净 EL1】`V71.7-r31` 无 Fenestra 纯净 EL1 固件（`Z_8_0416.bin`，显示 `C 4.16`，内部 `04.16.p0`，Build ID `0xb99c5ff2`，MAIN `34ab1a4d`）**
-   - **100% 零 Fenestra / 零 `.wlm` / 零 `STARTUP-Z8.0` / 零 `BOOT-Z8.FLAG`**：不再加载任何 EL0 插件或 Fenestra Core，所有功能原生常驻 EL1，深度融入原厂 **设定菜单第 0 项（`Z8 扩展设置`，Page `0x5D5`）**、**照片拍摄菜单第 47 项（`选择 LUT`，Page `0x5D6`）**，以及 **`r31` 全新原生尼康 S&Q 入口**（**视频拍摄菜单第 45 项 → Page `0x551`**、**`g2` 自定义控制第 94 项**、**`g1` 视频自定义 `i` 菜单第 39 项**），完整支持简/繁/英/日四语与 0 字节安全旁路。
+1. **【最新旗舰 · 纯净 EL1】`V71.7-r32` 无 Fenestra 纯净 EL1 固件（`Z_8_0417.bin`，显示 `C 4.17`，内部 `04.17.p0`，Build ID `0xb5d0bef5`，MAIN `4fea9a02`）**
+   - **100% 零 Fenestra / 零 `.wlm` / 零 `STARTUP-Z8.0` / 零 `BOOT-Z8.FLAG`**：不再加载任何 EL0 插件或 Fenestra Core，所有功能原生常驻 EL1，深度融入原厂 **设定菜单第 0 项（`Z8 扩展设置`，Page `0x5D5`）**、**照片拍摄菜单第 47 项（`选择 LUT`，Page `0x5D6`）**，以及 **原生尼康 S&Q 入口**（**视频拍摄菜单第 45 项 → Page `0x551`**、**`g2` 自定义控制第 94 项**、**`g1` 视频自定义 `i` 菜单第 39 项**），完整支持简/繁/英/日四语与 0 字节安全旁路。
+   - **`r32`（`C 4.17`）专项缺陷修复总览**：
+     - **10-bit HLG `.HIF` & `HLG+RAW` CEVA-XM6 SIMD 加速修复**：将 CEVA-XM6 10-bit 4:2:0 HIF HDF+颗粒升级为 256-bit VPU SIMD + 异步 DMA 乒乓，彻底消除 45.4 MP `.HIF` 与 `HLG+RAW` 超时，并将 `FILMSIM_PHOTO_TIMEOUT_US` 放宽至 `4,000 ms`。
+     - **HDF 异步连拍 / 回放与 `Fine*`+强颗粒缺陷修复（HDA1）**：工作区扩至 `54.61 MiB` / HW-JPEG 上限扩至 `48.00 MiB`（消除 `Fine*`+强颗粒 `err=8`），修复 `.HBK` 恢复、行跨度与首帧处理，根治连拍后切回放卡死。
+     - **实况照片（Live Photo）缺陷修复**：新增完整 HEIF/HIF 实况照片与回放同步支持，修复实况照片关闭时 `ticket_evict_floor()==0` 导致的第 9 张起 8 槽永久卡死。
+     - **RAW 预览、自动回看、LUT 菜单与 S&Q 修复**：胶片模拟子菜单新增 `RAW 预览应用`（关闭 / 仅 HDF / HDF + 颗粒，含 `Job 2 err 85` 单次安全重编）；修复 `Picture Review=On` 自动图像回看（Issue #3）；修复 `Page 0x5D6` LUT 菜单外圈黑边透底（Issue #2）；新增 S&Q 制式/帧率耦合限制与 `NCTG` Tag `0x0017` / `MoviePlayCfg` 回放修复。
    - **`r26`–`r31`（`C 4.11` → `C 4.16`）核心进化总览**：
      - **`r26`（`C 4.11`）**：动态扭曲环面（Twisted-Torus）尼康 Zf 银盐颗粒、解锁实况照片中/大颗粒尺寸（`3/5/9`）、`12 Mbps` 高码率 HEVC 实况短片、升级 CEVA-XM6 DSP ELF（`69/69` `dcli.exe` 0-diff）。
      - **`r27`（`C 4.12`）**：**三风格光学柔焦 HDF**（**标准 / 黑柔通透 / 白柔柔雾**），CEVA-XM6 Core 0 Slot 41 硬件 DSP 与 ARM NEON 双路径加速。
@@ -26,7 +31,7 @@
 > - **不分发专有文件**：本仓库**不分发**任何预编译固件二进制（`.bin` / `.main`）、Nikon 密钥、提取出的 `ZF_GRAIN.BIN` 或用户 `.cube` 文件。你必须自行准备官方 Nikon Z8 `C 3.11` 原厂固件 `Z_8_0311.bin`（`99,051,117` 字节，SHA-256 `d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96`）来本地离线打包。
 > - **严禁把裸 `.main` 当升级包刷机**：根目录 `host/build_z8_core.py` 或 `--main-only` 输出的裸 `.main` 仅供 [`z8-qemu`](https://github.com/YCX81/z8-qemu) 仿真，只有经完整封装与 `verify.py` 校验的 `Z_8_NNNN.bin` 才能用于机身升级。
 > - **诚实的真机验证状态**：
->   - **`V71.7-r31`（`Z_8_0416.bin`，`C 4.16`，`0xb99c5ff2`）** 与 **`V71.7-r30`（`Z_8_0415.bin`，`C 4.15`，`0x834b413a`）** 当前均明确标记为 **`physical_camera_verified = false`**（待最终实体 Z8 刷机签收）。其中 `r31` 已通过 81.8 MB 静态硬审计（82 处 Stage 1 钩子 / 0 Fenestra 签名 / 0 Q-Spill）、CEVA-XM6 `dcli.exe` `69/69`、Host ASan+UBSan `118/118`、ARM64 Unicorn `44/44` 及统一版 QEMU `11.1.1` 6 链路原生 S&Q 全流程 E2E（`z8_unk=0, z9_unk=0, panics=0`），`r30` 已额外通过 5 套 WinLab 全系统 QEMU 回归 + Mac Lab 2/2 E2E。
+>   - **`V71.7-r32`（`Z_8_0417.bin`，`C 4.17`，`0xb5d0bef5`，MAIN `4fea9a02`）** 独立打包件当前标记为 **`physical_camera_verified = false`**（其底层 HIF10/HDA1/RAW 预览/Issue #2/#3/Live Photo 修复已在反移植前经实体 Z8 真机实测通过）。`r32` 已通过 81.8 MB 静态硬审计（95 处 Stage 1 钩子 / 0 Fenestra 签名 / 0 Q-Spill / 0 FP / 0 Split-LL/SC / 99 MB 三向校验）、Host ASan+UBSan+TSan（`test_review_scaler_host` 6/6 ASan+TSan、`test_xm6_bridge_hda` 18/18、`test_photo_menu_host` 6/6）、3 阶段统一版 QEMU `11.1.1`（有卡全功能 + `C 4.17` 诊断 + 13 行胶片模拟 + 三风格 HDF + `0x5D6` LUT 菜单 + 无卡/`SAFE.FLAG` 安全旁路；`z8_unk=0, z9_unk=0, panics=0`）以及 `nfp-builder` 差分包逐字节往返校验。
 >   - 此前基线 **`V71.7-r25`（`C 4.10`，`0xd5be0a7a`）** 与 **`V71.7-r29`（`C 4.14`，`0xb9fb8205`）** 均已在作者实体 Nikon Z8 完成刷机与真机实拍验证（**`physical_camera_verified = true`**）；Fenestra 5 插件版 `V71.7-r17` 仍标记为 `physical_camera_verified = false`。
 
 ---
